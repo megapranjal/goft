@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aarti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #fad0c4, #ff9a9e);
+    background-size: 400% 400%;
+    animation: bg 10s ease infinite;
+    color: white;
+}
+
+@keyframes bg {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Start screen */
+#startScreen {
+    position: absolute;
+    text-align: center;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+/* Intro */
+#intro {
+    text-align: center;
+    font-size: 1.5em;
+    max-width: 80%;
+}
+
+/* Main */
+.container {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.15);
+}
+
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4em;
+}
+
+.question {
+    font-size: 1.6em;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #00ffcc;
+}
+
+#noBtn {
+    background: #ff4d6d;
+    color: white;
+    position: absolute;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(0);}
+    to {transform: translateY(-100vh);}
+}
+
+/* Ring */
+.ring {
+    font-size: 100px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen">Tap anywhere to start 💖</div>
+
+<!-- INTRO -->
+<div id="intro"></div>
+
+<!-- MAIN -->
+<div class="container" id="mainBox">
+    <div class="name">Aarti 💖</div>
+    <div class="question">Will You Be Mine Forever?</div>
+
+    <button id="yesBtn">Yes 💍</button>
+    <button id="noBtn">No 💔</button>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+/* 🎵 AUDIO (BEST METHOD) */
+const music = document.createElement("audio");
+music.src = "song.mp3";
+music.loop = true;
+music.preload = "auto";
+music.volume = 0.5;
+
+document.body.appendChild(music);
+
+/* 💬 TEXT */
+const lines = [
+"Aarti...",
+"We met online…",
+"In just one month everything changed.",
+"We laughed, talked, and shared happiness.",
+"You became very special to me 💖",
+"It became more than talking…",
+"It became feelings and emotions.",
+"And today…",
+"I just want to ask you something..."
+];
+
+let i = 0;
+const intro = document.getElementById("intro");
+
+/* TEXT FLOW */
+function showLines() {
+    if (i < lines.length) {
+        intro.innerHTML += lines[i] + "<br><br>";
+        i++;
+        setTimeout(showLines, 1800);
+    } else {
+        setTimeout(() => {
+            intro.style.display = "none";
+            document.getElementById("mainBox").style.display = "block";
+        }, 1500);
+    }
+}
+
+/* ❤️ HEARTS */
+function createHearts() {
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }, 200);
+}
+
+/* 🚀 START (USER CLICK REQUIRED FOR SOUND) */
+const startScreen = document.getElementById("startScreen");
+
+startScreen.addEventListener("click", () => {
+    startScreen.style.display = "none";
+
+    music.currentTime = 0;
+
+    music.play().then(() => {
+        console.log("Music playing ✅");
+    }).catch(() => {
+        alert("Tap again to enable sound 🔊");
+    });
+
+    showLines();
+});
+
+/* 😂 NO BUTTON RUNS */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.top = Math.random() * 70 + "vh";
+    noBtn.style.left = Math.random() * 70 + "vw";
+});
+
+/* 💍 YES BUTTON */
+const yesBtn = document.getElementById("yesBtn");
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <div class="ring">💍</div>
+            <h1>Aarti 💖</h1>
+            <h2>Will You Be Mine Forever? 💖</h2>
+        </div>
+    `;
+    createHearts();
+});
+
+});
+</script>
+
+</body>
+</html>
